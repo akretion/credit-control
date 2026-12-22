@@ -225,6 +225,7 @@ class OverdueReminderStart(models.TransientModel):
             )
             return False
         unrec_domain = [
+            ("parent_state", "=", "posted"),
             ("account_id", "=", commercial_partner.property_account_receivable_id.id),
             ("partner_id", "=", commercial_partner.id),
             ("full_reconcile_id", "=", False),
